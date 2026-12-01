@@ -1,8 +1,6 @@
--- RebootGalaxy ER図 (2026-10-24) / MySQL 8.0.16以降向け
--- 実行前に既存のデータベースを選択してください。このファイルはCREATE DATABASEを含みません。
--- 型・桁数・ID自動採番・一部制約は、ER図に未指定のため実装用に補完しています。
--- 料金の単位、status・*_type・plan_typeの許容値は原資料で未確定です。
--- updated_at は初期値のみ設定します。更新時はアプリケーション側で更新してください。
+CREATE DATABASE IF NOT EXISTS reboot_galaxy;
+
+USE reboot_galaxy;
 
 CREATE TABLE users (
     user_id           BIGINT NOT NULL AUTO_INCREMENT,
@@ -55,8 +53,6 @@ CREATE TABLE proposals (
     CONSTRAINT fk_proposals_proposer FOREIGN KEY (proposer_id) REFERENCES users (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 循環参照を避けるため、両テーブル作成後に選定応募案の外部キーを追加。
--- 複合キーにより、選定する応募案が同じidea_idに属することも保証する。
 ALTER TABLE ideas
     ADD CONSTRAINT fk_ideas_selected_proposal
     FOREIGN KEY (idea_id, selected_proposal_id)
@@ -193,6 +189,3 @@ CREATE TABLE fan_club_members (
     CONSTRAINT fk_fan_club_members_user FOREIGN KEY (user_id) REFERENCES users (user_id),
     CONSTRAINT ck_fan_club_members_dates CHECK (end_date IS NULL OR end_date >= DATE(joined_at))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- revenues.purchase_id のUNIQUEは「1購入につき受取額は最大1件」を保証します。
--- ER図の「必ず1件」は購入処理と受取額作成を同じトランザクションで行ってください。
