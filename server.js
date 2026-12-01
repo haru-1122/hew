@@ -22,5 +22,5 @@ const saaba = http.createServer(function(req,res){
 });
 
 saaba.listen(3176,function(){
-    console.log('サーバを起動: http://localhost:176')
+    console.log('サーバを起動: http://localhost:3176')
 })
