@@ -6,6 +6,7 @@ CREATE TABLE users (
     user_id           BIGINT NOT NULL AUTO_INCREMENT,
     email             VARCHAR(320) NOT NULL,
     username          VARCHAR(100) NOT NULL,
+    password          VARCHAR(255) NOT NULL,
     profile_image_url VARCHAR(2048) NULL,
     bio               TEXT NULL,
     created_at        DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
